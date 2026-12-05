@@ -2,15 +2,26 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Haider &amp; Areeba Mehndi</title>
 <meta name="description" content="You are invited to Haider &amp; Areeba's Mehndi · Friday, 8 January 2027 · 7:00 PM">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://haider-areeba-mehndi.netlify.app/">
+<meta property="og:site_name" content="Haider &amp; Areeba">
+<meta property="og:url" content="https://areeba-mehendi-invitation.netlify.app/">
 <meta property="og:title" content="Haider &amp; Areeba's Mehndi">
 <meta property="og:description" content="You are invited · Friday, 8 January 2027 · 7:00 PM">
-<meta property="og:image" content="https://haider-areeba-mehndi.netlify.app/photo2.jpg">
+<meta property="og:image" content="https://areeba-mehendi-invitation.netlify.app/thumb.jpg">
+<meta property="og:image:secure_url" content="https://areeba-mehendi-invitation.netlify.app/thumb.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Haider &amp; Areeba's Mehndi invitation, Friday 8 January 2027">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#E39B2D">
+<link rel="canonical" href="https://areeba-mehendi-invitation.netlify.app/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
@@ -93,9 +104,9 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
     <div class="ribbon"></div>
     <div class="door r"><div class="frame"></div><svg class="sprig" viewBox="0 0 150 220" aria-hidden="true"><use href="#sprig"/></svg></div>
     <p class="dtext t">You're invited</p>
-    <p class="dtext b" id="doorDate">27 · 02 · 2027</p>
+    <p class="dtext b" id="doorDate">08 · 01 · 2027</p>
     <button class="medal" id="openBtn" aria-label="Tap to open the invitation">
-      <span><span class="mono" id="mono">Z&amp;N</span><small>TAP TO OPEN</small></span>
+      <span><span class="mono" id="mono">H&amp;A</span><small>TAP TO OPEN</small></span>
     </button>
   </div>
 </div>
@@ -309,10 +320,10 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
     <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21z" fill="#D9731E"/></svg>
     <p class="wgm" data-k="headline">We're getting married</p>
     <div class="div" style="margin:10px auto 8px">♥</div>
-    <p class="name" data-k="groom">Zayn</p>
+    <p class="name" data-k="groom">Haider</p>
     <p class="par" data-k="groomLine">Son of Mr. &amp; Mrs. Malik</p>
     <p class="amp">&amp;</p>
-    <p class="name" data-k="bride">Nora</p>
+    <p class="name" data-k="bride">Areeba</p>
     <p class="par" data-k="brideLine">Daughter of Mr. &amp; Mrs. Nasser</p>
   </div>
 </header>
@@ -340,9 +351,9 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
     <svg viewBox="0 0 260 240" aria-hidden="true"><path id="heartPath" d="M130 226C56 172 10 132 10 78A62 62 0 0 1 130 50a62 62 0 0 1 120 28c0 54-46 94-120 148z" fill="#FFFCF2" stroke="#E3B46A" stroke-width="1.6"/></svg>
     <div class="sdate" aria-live="polite">
       <small>You're invited</small>
-      <b data-k="dateLong">February 27, 2027</b>
-      <span data-k="weekday">Saturday</span>
-      <span data-k="timeText">10:00 AM</span>
+      <b data-k="dateLong">January 8, 2027</b>
+      <span data-k="weekday">Friday</span>
+      <span data-k="timeText">7:00 PM</span>
     </div>
     <canvas id="scv" width="520" height="480" aria-label="Scratch the heart to reveal the date"></canvas>
   </div>
@@ -470,7 +481,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 <section class="sec reveal" style="padding-bottom:84px">
   <div class="div">♥</div>
   <p class="end">We can't wait to celebrate<br>with you!</p>
-  <p class="sig"><span data-k="groom">Zayn</span> &amp; <span data-k="bride">Nora</span></p>
+  <p class="sig"><span data-k="groom">Haider</span> &amp; <span data-k="bride">Areeba</span></p>
   <div class="div">♥</div>
   </section>
 
@@ -684,6 +695,13 @@ nextBtn.addEventListener('click',()=>{
 const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleY('+(max>0?Math.min(1,scrollY/max):0)+')';
   const up=atEnd();nextBtn.classList.toggle('up',up);nextBtn.setAttribute('aria-label',up?'Back to top':'Go to the end');};
 addEventListener('scroll',onScroll,{passive:true});
+
+// go full screen on the guest's tap (Android/desktop; iPhone Safari has no full-screen API for pages)
+const fsEl=document.documentElement;
+const isFs=()=>document.fullscreenElement||document.webkitFullscreenElement;
+const goFs=()=>{if(isFs())return;const r=fsEl.requestFullscreen||fsEl.webkitRequestFullscreen;if(!r)return;try{const p=r.call(fsEl,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}};
+document.getElementById('openBtn').addEventListener('click',goFs);
+addEventListener('pointerup',e=>{if(e.target.closest('a'))return;goFs();},{passive:true});
 
 // scratch heart
 const cv=document.getElementById('scv'),cx=cv.getContext('2d');

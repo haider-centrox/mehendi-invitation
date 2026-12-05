@@ -2,15 +2,16 @@
 
 A single-page digital invitation for the Mehndi on **Friday, 8 January 2027, 7:00 PM**.
 
-Live: https://haider-areeba-mehndi.netlify.app
+Live: https://areeba-mehendi-invitation.netlify.app
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole invitation (HTML, CSS and JS in one file) |
-| `song.mp3` | Background music, starts when the guest taps the seal |
+| `song.mp3` | Background music (first 20 s trimmed), starts when the guest taps the seal |
 | `photo1.jpg`, `photo2.jpg`, `photo3.jpg` | Photos in the "Mehndi Moments" slider |
+| `thumb.jpg` | 1200×630 link preview shown on WhatsApp and other apps |
 | `netlify.toml` | Netlify settings: no build step, publish the repo root |
 
 ## Editing the details
@@ -24,5 +25,5 @@ accommodation, gifts, other functions) are hidden automatically.
 
 ## Deploying
 
-The `main` branch is linked to the Netlify project `haider-areeba-mehndi`.
+The `main` branch is linked to the Netlify site `areeba-mehendi-invitation`.
 Every push to `main` deploys to production automatically.
