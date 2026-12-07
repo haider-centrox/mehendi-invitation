@@ -37,7 +37,7 @@
 html,body{margin:0}
 body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overflow-x:clip;color-scheme:light}
 .site{max-width:480px;margin:0 auto;background:var(--paper);min-height:100svh;position:relative;box-shadow:0 0 60px rgba(0,0,0,.18)}
-.sec{padding:46px 36px 60px;text-align:center;position:relative}
+.sec{padding:46px 36px 34px;text-align:center;position:relative}
 .h{font:600 38px/1.15 'Dancing Script',cursive;color:var(--ink);margin:6px 0 0}
 .div{display:flex;align-items:center;gap:10px;justify-content:center;margin:6px auto 12px;width:180px;color:#D9731E}
 .div::before,.div::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -59,7 +59,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 @keyframes bump{40%{transform:translateY(-4px) scale(1.12);color:#D9731E}}
 
 .sec{display:flex;flex-direction:column}
-.sec>.secBtn{position:absolute;right:14px;bottom:12px;margin:0;z-index:3}
+#pageBtn{position:fixed;right:max(30px,calc(50vw - 210px));bottom:calc(16px + env(safe-area-inset-bottom,0px));margin:0;z-index:46}
 .sec>.btn,.sec>.ico{align-self:center}
 .sec>:nth-last-child(2){margin-bottom:14px}
 .sec::after{content:"";position:absolute;inset:10px;border-radius:26px;pointer-events:none;border:1.5px solid rgba(217,115,30,.55);box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6.5px rgba(154,74,18,.28)}
@@ -505,7 +505,6 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .secBtn{position:relative;margin:14px auto 0;transform:scale(.85);width:44px;height:44px;border-radius:50%;border:2px solid #FFF9EC;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F6B648,#D9731E 72%);box-shadow:0 6px 14px -6px rgba(110,50,0,.5);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
 .secBtn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dotted rgba(217,115,30,.6);animation:spinDots 10s linear infinite}
 .secBtn.vis{opacity:1;pointer-events:auto;transform:none}
-.hero .secBtn{position:absolute;right:14px;bottom:12px;margin:0;z-index:3}
 .endpad{padding-bottom:36px!important}
 #nl-badge-frame,iframe[title="Powered by Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .secBtn svg{width:16px;height:26px}
@@ -698,7 +697,7 @@ document.getElementById('openBtn').addEventListener('click',()=>{
   if(CONFIG.playMusic)startMusic();
   setTimeout(()=>{doors.remove();curtain.classList.add('part');},reduce?0:1900);
   setTimeout(()=>{curtain.remove();htx.classList.add('show');document.body.style.overflow='';},reduce?0:3600);
-  setTimeout(()=>prog.classList.add('on'),reduce?200:4200);
+  setTimeout(()=>{prog.classList.add('on');pageBtn.classList.add('vis');},reduce?200:4200);
 });
 
 // round button with 4 arrows at the end of every page (next page), and an "up" one at the very end + marigold progress string
@@ -715,13 +714,15 @@ const glideTo=to=>{stopGlide();to=Math.max(0,Math.min(to,document.documentElemen
   const step=now=>{const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(t));glide=t<1?requestAnimationFrame(step):null;};
   glide=requestAnimationFrame(step);};
 const mkBtn=(label,up,go)=>{const b=document.createElement('button');b.type='button';b.className='secBtn'+(up?' up':'');b.setAttribute('aria-label',label);b.innerHTML=arrows;b.addEventListener('click',go);return b;};
-const btns=[];
-pages.forEach((pg,i)=>{const last=i===pages.length-1;const next=pages[i+1];
-  const b=last?mkBtn('Back to the top',true,()=>glideTo(0)):mkBtn('Next page',false,()=>glideTo(next.getBoundingClientRect().top+scrollY));
-  btns.push(b);pg.append(b);if(last)pg.classList.add('endpad');});
-// only one button on screen at a time: the lowest one inside the view
-const pickBtn=()=>{let shown=false;[...btns].reverse().forEach(b=>{const r=b.getBoundingClientRect();const inView=r.top>=8&&r.bottom<=innerHeight-8;b.classList.toggle('vis',inView&&!shown);if(inView&&!shown)shown=true;});};
-addEventListener('scroll',pickBtn,{passive:true});addEventListener('resize',pickBtn);setTimeout(pickBtn,600);
+// one button fixed at the bottom-right of the screen: glides to the next page, and back to the top from the last page
+const atEnd=()=>scrollY+innerHeight>=document.documentElement.scrollHeight-24;
+const pageBtn=mkBtn('Next page',false,()=>{
+  if(atEnd()){glideTo(0);return;}
+  const nx=pages.find(pg=>pg.getBoundingClientRect().top>12);
+  glideTo(nx?nx.getBoundingClientRect().top+scrollY:document.documentElement.scrollHeight);});
+pageBtn.id='pageBtn';document.querySelector('.site').append(pageBtn);
+const syncBtn=()=>{const up=atEnd();pageBtn.classList.toggle('up',up);pageBtn.setAttribute('aria-label',up?'Back to the top':'Next page');};
+addEventListener('scroll',syncBtn,{passive:true});addEventListener('resize',syncBtn);syncBtn();
 const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleY('+(max>0?Math.min(1,scrollY/max):0)+')';};
 addEventListener('scroll',onScroll,{passive:true});
 
