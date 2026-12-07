@@ -246,7 +246,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .htx.show>*{opacity:1;transform:none}
 .htx.show>*:nth-child(2){transition-delay:.25s}.htx.show>*:nth-child(3){transition-delay:.5s}.htx.show>*:nth-child(4){transition-delay:.8s}.htx.show>*:nth-child(5){transition-delay:1s}.htx.show>*:nth-child(6){transition-delay:1.2s}.htx.show>*:nth-child(7){transition-delay:1.5s}.htx.show>*:nth-child(8){transition-delay:1.7s}
 .htx{position:relative;z-index:2}
-.wgm{font:500 17px/1.25 'Cormorant Garamond',serif;letter-spacing:.02em;color:#8A4B14;margin:10px 0 0}
+.wgm{font:italic 500 17px/1.4 'Cormorant Garamond',serif;color:#8A4B14;margin:8px auto 0;max-width:min(290px,70vw);text-wrap:balance}
 .name{font:400 76px/1 'Great Vibes',cursive;color:#7A3A0C;margin:0}
 .par{font:italic 600 17px/1.35 'Cormorant Garamond',serif;color:#5E3A16;margin:6px 0 0;white-space:pre-line}
 .amp{font:400 40px/1 'Great Vibes',cursive;color:#D9731E;margin:10px 0 4px}
@@ -318,7 +318,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
   </svg>
   <div class="htx" id="htx">
     <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21z" fill="#D9731E"/></svg>
-    <p class="wgm" data-k="headline">We're getting married</p>
+    <p class="wgm" data-k="headline">With the blessings of Allah, Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law</p>
     <div class="div" style="margin:10px auto 8px">♥</div>
     <p class="name" data-k="groom">Haider</p>
     <p class="par" data-k="groomLine">Son of Mr. &amp; Mrs. Malik</p>
@@ -341,7 +341,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 </style>
 <section class="sec reveal">
   <div class="div">♥</div>
-  <p class="bless" data-k="blessing">With the blessings of Allah and our families, we invite you to share in our joy as we begin our new journey together. We thank you for being part of this blessed occasion.</p>
+  <p class="bless" data-k="blessing">By the grace of Allah, we joyfully welcome you to share in the happiness of our family as we celebrate the Mehndi of our daughter Areeba and our son-in-law Haider. Your gracious presence and duas will make the evening complete.</p>
   <div class="div">♥</div>
 </section>
 <section class="sec reveal">
@@ -421,7 +421,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
   <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
   <h2 class="h">Venue</h2>
   <div class="div">♥</div>
-  <div class="venue"><b data-k="venue">The Grand Marquee</b><p data-k="address">Club Road, Islamabad</p></div>
+  <div class="venue"><b data-k="venue">House No. 421, Street 15</b><p data-k="address">Sector 3, Airport Housing Society</p></div>
   <svg viewBox="0 0 240 90" width="220" aria-hidden="true" style="margin:16px auto 14px;display:block"><g fill="none" stroke="#BFB29C" stroke-width="1.2"><path d="M20 86h200M36 86V44h168v42M28 44l92-34 92 34M100 86V58h40v28M50 56h28v18H50zM162 56h28v18h-28zM112 32a8 8 0 0 1 16 0"/></g></svg>
   <div class="map"><svg viewBox="0 0 400 220" aria-label="Map of the venue area" role="img"><rect width="400" height="220" fill="#EEF0E8"/><path d="M0 60h400M0 150h400M90 0v220M250 0v220M320 0l-80 220" stroke="#FFFFFF" stroke-width="10"/><path d="M0 60h400M90 0v220" stroke="#F6D88A" stroke-width="6"/><rect x="110" y="80" width="110" height="52" rx="6" fill="#CFE3C2"/><rect x="270" y="168" width="110" height="40" rx="6" fill="#BFD9E6"/><path d="M200 44c-10 0-18 8-18 18 0 14 18 32 18 32s18-18 18-32c0-10-8-18-18-18z" fill="#D9453B"/><circle cx="200" cy="62" r="6" fill="#fff"/></svg></div>
   <a class="btn" id="mapBtn" href="#" style="text-transform:none;letter-spacing:0;border-radius:8px">View on Google Maps</a>
@@ -515,12 +515,12 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 {
 /* ================= EDIT YOUR DETAILS HERE ================= */
 const CONFIG = {
-  headline: "You are invited to our Mehndi",
+  headline: "With the blessings of Allah, Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law",
   groom: "Haider",
   groomLine: "",                                  // e.g. "Son of Mr. & Mrs. ..." (leave "" to hide)
   bride: "Areeba",
   brideLine: "",                                  // e.g. "Daughter of Mr. & Mrs. ..." (leave "" to hide)
-  blessing: "With the blessings of Allah and our families, we invite you to celebrate our Mehndi with us. Your presence and duas will make our day complete.",
+  blessing: "By the grace of Allah, we joyfully welcome you to share in the happiness of our family as we celebrate the Mehndi of our daughter Areeba and our son-in-law Haider. Your gracious presence and duas will make the evening complete.",
   eventStart: "2027-01-08T19:00:00+05:00",      // date & time used for scratch card, countdown, calendar
   eventEnd:   "2027-01-08T23:00:00+05:00",
   venue: "House No. 421, Street 15",
