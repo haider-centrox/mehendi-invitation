@@ -24,7 +24,7 @@
 <link rel="canonical" href="https://areeba-mehendi-invitation.netlify.app/">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@500;600&family=Great+Vibes&family=Lora:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: elegant, soft, romantic digital shaadi invite (recreating the reference flow)
    IDEA a printed card behind embossed sage doors and cream stage curtains, opening onto a garden with a fountain
@@ -57,7 +57,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .h,.end,.sig{clip-path:inset(0 0 0 0)}
 .cd b.bump{animation:bump .45s ease}
 @keyframes bump{40%{transform:translateY(-4px) scale(1.12);color:#D9731E}}
-.seam+.sec::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:rgba(235,203,147,.6)}
+.sec+.sec::before{content:"";position:absolute;top:0;left:24px;right:24px;height:1px;background:rgba(235,203,147,.6)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -239,17 +239,19 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 </svg>
 
 <style>
-.hero{--w:min(100vw,480px);position:relative;height:calc(var(--w)*1.48);min-height:470px;background:linear-gradient(#FFF2D2,#FCE0AA);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--w)*.15) 40px calc(var(--w)*.39);text-align:center}
+.hero{--w:min(100vw,480px);position:relative;height:calc(var(--w)*1.48);min-height:470px;background:linear-gradient(#FFF2D2,#FCE0AA);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--w)*.19) 36px calc(var(--w)*.4);text-align:center}
 .swag{position:absolute;top:0;left:0;width:100%;height:auto}
 .garden{position:absolute;bottom:0;left:0;width:100%;height:auto}
 .htx>*{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
 .htx.show>*{opacity:1;transform:none}
-.htx.show>*:nth-child(2){transition-delay:.25s}.htx.show>*:nth-child(3){transition-delay:.5s}.htx.show>*:nth-child(4){transition-delay:.8s}.htx.show>*:nth-child(5){transition-delay:1s}.htx.show>*:nth-child(6){transition-delay:1.2s}.htx.show>*:nth-child(7){transition-delay:1.5s}.htx.show>*:nth-child(8){transition-delay:1.7s}
+.htx.show>*:nth-child(9){transition-delay:1.9s}.htx.show>*:nth-child(2){transition-delay:.25s}.htx.show>*:nth-child(3){transition-delay:.5s}.htx.show>*:nth-child(4){transition-delay:.8s}.htx.show>*:nth-child(5){transition-delay:1s}.htx.show>*:nth-child(6){transition-delay:1.2s}.htx.show>*:nth-child(7){transition-delay:1.5s}.htx.show>*:nth-child(8){transition-delay:1.7s}
 .htx{position:relative;z-index:2}
+.bism{font:700 clamp(22px,6.4vw,27px)/1.45 'Aref Ruqaa','Amiri','Noto Naskh Arabic',serif;color:#7A3A0C;margin:0}
+.hdate{margin:8px 0 0;font:700 clamp(15px,4.3vw,17px)/1.3 'Cormorant Garamond',serif;color:#5A2E0C;letter-spacing:.02em;white-space:nowrap}
 .wgm{font:italic 500 17px/1.4 'Cormorant Garamond',serif;color:#8A4B14;margin:8px auto 0;max-width:min(290px,70vw);text-wrap:balance}
-.name{font:400 76px/1 'Great Vibes',cursive;color:#7A3A0C;margin:0}
+.name{font:400 clamp(56px,16vw,68px)/1 'Great Vibes',cursive;color:#7A3A0C;margin:0}
 .par{font:italic 600 17px/1.35 'Cormorant Garamond',serif;color:#5E3A16;margin:6px 0 0;white-space:pre-line}
-.amp{font:400 40px/1 'Great Vibes',cursive;color:#D9731E;margin:10px 0 4px}
+.amp{font:400 32px/1 'Great Vibes',cursive;color:#D9731E;margin:4px 0 2px}
 </style>
 <header class="hero" id="top">
   <svg class="swag" viewBox="0 0 480 560" aria-hidden="true">
@@ -317,14 +319,15 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
     </g>
   </svg>
   <div class="htx" id="htx">
-    <svg width="22" height="20" viewBox="0 0 24 22" aria-hidden="true"><path d="M12 21C5 15 1 11 1 6.5A5.5 5.5 0 0 1 12 4a5.5 5.5 0 0 1 11 2.5C23 11 19 15 12 21z" fill="#D9731E"/></svg>
-    <p class="wgm" data-k="headline">With the blessings of Allah, Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law</p>
+    <p class="bism" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+    <p class="wgm" data-k="headline">Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law</p>
     <div class="div" style="margin:10px auto 8px">♥</div>
     <p class="name" data-k="groom">Haider</p>
     <p class="par" data-k="groomLine">Son of Mr. &amp; Mrs. Malik</p>
     <p class="amp">&amp;</p>
     <p class="name" data-k="bride">Areeba</p>
     <p class="par" data-k="brideLine">Daughter of Mr. &amp; Mrs. Nasser</p>
+    <p class="hdate"><b data-k="fullDate">Friday, 8 January 2027</b> · <b data-k="timeText2">7:00 PM</b></p>
   </div>
 </header>
 
@@ -335,8 +338,8 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .scratch canvas{cursor:grab;transition:opacity .8s}
 .sdate{position:absolute;inset:40px 30px 60px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .sdate small{font:italic 500 16px 'Cormorant Garamond',serif;color:var(--soft)}
-.sdate b{font:600 21px/1.3 'Cormorant Garamond',serif;color:var(--ink)}
-.sdate span{font-size:14px;color:var(--soft)}
+.sdate b{font:700 23px/1.3 'Cormorant Garamond',serif;color:var(--ink)}
+.sdate span{font:700 17px/1.35 'Cormorant Garamond',serif;color:#7A3A0C}
 #hint{font-size:14px;color:var(--soft);margin:-8px 0 16px}
 </style>
 <section class="sec reveal">
@@ -392,8 +395,8 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .tl{list-style:none;margin:0 auto;padding:0 0 0 22px;max-width:320px;text-align:left;border-left:1px solid var(--line)}
 .tl li{position:relative;padding:0 0 26px 8px}
 .tl li::before{content:"";position:absolute;left:-28px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--deep)}
-.tl b{display:block;font:600 18px 'Cormorant Garamond',serif}
-.tl time{font-size:14px;color:var(--soft)}
+.tl b{display:block;font:700 19px 'Cormorant Garamond',serif}
+.tl time{font:700 16px 'Cormorant Garamond',serif;color:#B4521C}
 .tl p{margin:2px 0 0;font-size:14px;color:var(--soft);font-style:italic}
 </style>
 <section class="sec reveal">
@@ -490,20 +493,18 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
   </section>
 
 <style>
-.seam{position:relative;height:0;z-index:6}
-.secBtn{position:absolute;left:50%;top:0;transform:translate(-50%,-50%) scale(.85);width:44px;height:44px;border-radius:50%;border:2px solid #FFF9EC;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F6B648,#D9731E 72%);box-shadow:0 6px 14px -6px rgba(110,50,0,.5);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.secBtn{position:relative;margin:26px auto 0;transform:scale(.85);width:44px;height:44px;border-radius:50%;border:2px solid #FFF9EC;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F6B648,#D9731E 72%);box-shadow:0 6px 14px -6px rgba(110,50,0,.5);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
 .secBtn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dotted rgba(217,115,30,.6);animation:spinDots 10s linear infinite}
-.secBtn.vis{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.secBtn.vis{opacity:1;pointer-events:auto;transform:none}
+.hero .secBtn{position:absolute;right:14px;bottom:12px;margin:0;z-index:3}
+.endpad{padding-bottom:36px!important}
+#nl-badge-frame,iframe[title="Powered by Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 .secBtn svg{width:16px;height:26px}
 .secBtn path{animation:cascade 1.6s ease-in-out infinite;opacity:.25}
 .secBtn path:nth-child(2){animation-delay:.15s}.secBtn path:nth-child(3){animation-delay:.3s}.secBtn path:nth-child(4){animation-delay:.45s}
 .secBtn.up svg{transform:rotate(180deg)}
-.seam.last{height:auto;padding:10px 0 36px}
-.seam.last .secBtn{position:relative;left:auto;top:auto;transform:scale(.85);margin:0 auto}
-.seam.last .secBtn.vis{transform:none}
 @keyframes cascade{0%,100%{opacity:.25}35%{opacity:1}}
 @keyframes spinDots{to{transform:rotate(360deg)}}
-.seam+.sec{padding-top:48px}
 #nl-badge-frame,iframe[title="Powered by Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #mgProg{position:fixed;top:0;right:max(4px,calc(50vw - 236px));width:12px;height:100svh;z-index:44;pointer-events:none;transform-origin:top;transform:scaleY(0);opacity:0;transition:opacity .6s;
  background:radial-gradient(circle,#FFC93C 4px,#E89B00 5px,transparent 5.6px) 0 0/12px 12px,linear-gradient(#5F7F33,#5F7F33) center/1px 100% no-repeat}
@@ -518,7 +519,7 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 {
 /* ================= EDIT YOUR DETAILS HERE ================= */
 const CONFIG = {
-  headline: "With the blessings of Allah, Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law",
+  headline: "Areeba's parents respectfully invite you to the Mehndi of their beloved daughter and son-in-law",
   groom: "Haider",
   groomLine: "",                                  // e.g. "Son of Mr. & Mrs. ..." (leave "" to hide)
   bride: "Areeba",
@@ -555,7 +556,9 @@ const fmt = (d,o)=>d.toLocaleString('en-US',{...TZ,...o});
 const vals = {...CONFIG,
   dateLong: fmt(start,{month:'long',day:'numeric',year:'numeric'}),
   weekday: fmt(start,{weekday:'long'}),
-  timeText: fmt(start,{hour:'numeric',minute:'2-digit'})};
+  timeText: fmt(start,{hour:'numeric',minute:'2-digit'}),
+  timeText2: fmt(start,{hour:'numeric',minute:'2-digit'}),
+  fullDate: fmt(start,{weekday:'long'})+', '+fmt(start,{day:'numeric'})+' '+fmt(start,{month:'long'})+' '+fmt(start,{year:'numeric'})};
 document.querySelectorAll('[data-k]').forEach(el=>{const v=vals[el.dataset.k]; if(typeof v==='string') el.textContent=v;});
 // hide anything left empty in CONFIG
 document.querySelectorAll('[data-k]').forEach(el=>{if(vals[el.dataset.k]==='')el.style.display='none';});
@@ -704,8 +707,9 @@ const glideTo=to=>{stopGlide();to=Math.max(0,Math.min(to,document.documentElemen
   glide=requestAnimationFrame(step);};
 const mkBtn=(label,up,go)=>{const b=document.createElement('button');b.type='button';b.className='secBtn'+(up?' up':'');b.setAttribute('aria-label',label);b.innerHTML=arrows;b.addEventListener('click',go);return b;};
 const btns=[];
-pages.slice(1).forEach(pg=>{const seam=document.createElement('div');seam.className='seam';const b=mkBtn('Next page',false,()=>glideTo(pg.getBoundingClientRect().top+scrollY));seam.append(b);btns.push(b);pg.before(seam);});
-{const seam=document.createElement('div');seam.className='seam last';const b=mkBtn('Back to the top',true,()=>glideTo(0));seam.append(b);btns.push(b);pages[pages.length-1].after(seam);}
+pages.forEach((pg,i)=>{const last=i===pages.length-1;const next=pages[i+1];
+  const b=last?mkBtn('Back to the top',true,()=>glideTo(0)):mkBtn('Next page',false,()=>glideTo(next.getBoundingClientRect().top+scrollY));
+  btns.push(b);pg.append(b);if(last)pg.classList.add('endpad');});
 // only one button on screen at a time: the lowest one inside the view
 const pickBtn=()=>{let shown=false;[...btns].reverse().forEach(b=>{const r=b.getBoundingClientRect();const inView=r.top>=8&&r.bottom<=innerHeight-8;b.classList.toggle('vis',inView&&!shown);if(inView&&!shown)shown=true;});};
 addEventListener('scroll',pickBtn,{passive:true});addEventListener('resize',pickBtn);setTimeout(pickBtn,600);
