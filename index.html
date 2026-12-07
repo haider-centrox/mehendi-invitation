@@ -251,8 +251,11 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 </svg>
 
 <style>
-.hero{--w:min(100vw,480px);position:relative;height:calc(var(--w)*1.48);min-height:470px;background:linear-gradient(#FFF2D2,#FCE0AA);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--w)*.19) 36px calc(var(--w)*.4);text-align:center}
-.swag{position:absolute;top:0;left:0;width:100%;height:auto}
+.hero{--w:min(100vw,480px);position:relative;height:100svh;min-height:max(560px,calc(var(--w)*1.3));background:linear-gradient(#FFF2D2,#FCE0AA);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--w)*.19) 36px calc(var(--w)*.4);text-align:center}
+.swag{position:absolute;top:0;left:0;width:100%;height:auto;z-index:1}
+.drapes{position:absolute;top:0;left:0;width:100%;height:calc(100% - var(--w)*.3125)}
+.pstr{position:absolute;top:calc(var(--w)*.083);width:7px;height:calc((100% - var(--w)*.3125)*.57);background:radial-gradient(circle,#FFF8EC 2.4px,#D3BC98 2.9px,transparent 3.3px) center top/7px calc(var(--w)*.023) repeat-y}
+.pstr.l{left:calc(var(--w)*.15 - 3.5px)}.pstr.r{right:calc(var(--w)*.15 - 3.5px)}
 .garden{position:absolute;bottom:0;left:0;width:100%;height:auto}
 .htx>*{opacity:0;transform:translateY(14px);transition:opacity 1s ease,transform 1s ease}
 .htx.show>*{opacity:1;transform:none}
@@ -266,11 +269,14 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 .amp{font:400 32px/1 'Great Vibes',cursive;color:#D9731E;margin:4px 0 2px}
 </style>
 <header class="hero" id="top">
-  <svg class="swag" viewBox="0 0 480 560" aria-hidden="true">
+  <svg class="drapes" viewBox="0 0 480 560" preserveAspectRatio="none" aria-hidden="true">
     <path d="M0 0h70c-4 120-10 260 6 360 6 40-8 90-30 200H0z" fill="url(#drape)"/>
     <path d="M480 0h-70c4 120 10 260-6 360-6 40 8 90 30 200h46z" fill="url(#drape)"/>
-    <g stroke="#D4822C" stroke-width="1.2" fill="none" opacity=".8"><path d="M18 0c-2 140 4 300 0 560M38 0c-2 130 2 280 8 380M56 0c-4 120-4 260 10 350M462 0c2 140-4 300 0 560M442 0c2 130-2 280-8 380M424 0c4 120 4 260-10 350"/></g>
+    <g stroke="#D4822C" stroke-width="1.2" fill="none" opacity=".8" vector-effect="non-scaling-stroke"><path vector-effect="non-scaling-stroke" d="M18 0c-2 140 4 300 0 560M38 0c-2 130 2 280 8 380M56 0c-4 120-4 260 10 350M462 0c2 140-4 300 0 560M442 0c2 130-2 280-8 380M424 0c4 120 4 260-10 350"/></g>
     <path d="M60 362c12-6 22-2 26 6-6 10-18 12-28 6z" fill="#E08A2E"/><path d="M420 362c-12-6-22-2-26 6 6 10 18 12 28 6z" fill="#E08A2E"/>
+  </svg>
+  <i class="pstr l" aria-hidden="true"></i><i class="pstr r" aria-hidden="true"></i>
+  <svg class="swag" viewBox="0 0 480 120" aria-hidden="true">
     <path d="M0 0h480v26H0z" fill="#F2B655"/>
     <path d="M0 22c40 70 120 80 160 0 40 80 120 80 160 0 40 80 120 70 160 0v-6H0z" fill="url(#drape)"/>
     <g stroke="#D4822C" fill="none" stroke-width="1"><path d="M10 26c40 54 110 60 140 4M170 26c40 56 110 56 140 0M330 30c30 56 100 50 140-4"/><path d="M24 26c34 36 90 40 116 4M184 26c34 40 90 40 112 0M344 30c26 40 82 36 112-4"/></g>
@@ -603,7 +609,6 @@ const NS='http://www.w3.org/2000/svg';
 const mk=(tag,at,parent)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);parent.appendChild(e);return e;};
 const pg=document.getElementById('pearls');
 [[0,160],[160,320],[320,480]].forEach(([a,b])=>{for(let i=0;i<=16;i++){const t=i/16,x=a+(b-a)*t,y=34+Math.sin(Math.PI*t)*58;mk('circle',{cx:x,cy:y,r:3.2},pg);}});
-for(let y=40;y<360;y+=11){mk('circle',{cx:72+Math.sin(y/50)*3,cy:y,r:3},pg);mk('circle',{cx:408-Math.sin(y/50)*3,cy:y,r:3},pg);}
 const bl=document.getElementById('balus');for(let x=74;x<410;x+=14){if(x>150&&x<330)continue;mk('path',{d:`M${x} 216c-4 6 4 10 0 16s4 8 0 14h8c-4-6 4-8 0-14s4-10 0-16z`},bl);}
 const rosesAt=(g,cx,cy,n,spread)=>{let s=7;for(let i=0;i<n;i++){s=s*16807%2147483647;const a=(s%628)/100,r=(s%spread);const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.6;mk('circle',{cx:x,cy:y,r:5+(s%4),fill:['#F2D4D0','#F7E9E2','#E8B9B3','#FFFFFF'][s%4],stroke:'#D9A9A2','stroke-width':.6},g);if(i%3==0)mk('ellipse',{cx:x+6,cy:y+5,rx:5,ry:2.4,fill:'#7F9163',transform:`rotate(${s%90} ${x+6} ${y+5})`},g);}};
 const rg=document.getElementById('roses');rosesAt(rg,45,150,16,22);rosesAt(rg,435,150,16,22);rosesAt(rg,20,236,10,22);rosesAt(rg,460,236,10,22);
