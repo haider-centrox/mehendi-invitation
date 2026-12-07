@@ -491,17 +491,20 @@ body{background:#F1C46B;color:var(--ink);font:16px/1.6 Lora,Georgia,serif;overfl
 
 <style>
 .seam{position:relative;height:0;z-index:6}
-.secBtn{position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;border:3px solid #FFF9EC;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F6B648,#D9731E 72%);box-shadow:0 8px 18px -6px rgba(110,50,0,.5);display:grid;place-items:center}
-.secBtn::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px dotted rgba(217,115,30,.65);animation:spinDots 10s linear infinite}
-.secBtn svg{width:22px;height:34px}
+.secBtn{position:absolute;left:50%;top:0;transform:translate(-50%,-50%) scale(.85);width:44px;height:44px;border-radius:50%;border:2px solid #FFF9EC;padding:0;cursor:pointer;background:radial-gradient(circle at 35% 30%,#F6B648,#D9731E 72%);box-shadow:0 6px 14px -6px rgba(110,50,0,.5);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .45s ease,transform .45s ease}
+.secBtn::before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px dotted rgba(217,115,30,.6);animation:spinDots 10s linear infinite}
+.secBtn.vis{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+.secBtn svg{width:16px;height:26px}
 .secBtn path{animation:cascade 1.6s ease-in-out infinite;opacity:.25}
 .secBtn path:nth-child(2){animation-delay:.15s}.secBtn path:nth-child(3){animation-delay:.3s}.secBtn path:nth-child(4){animation-delay:.45s}
 .secBtn.up svg{transform:rotate(180deg)}
-.seam.last{height:auto;padding:8px 0 40px}
-.seam.last .secBtn{position:relative;left:auto;top:auto;transform:none;margin:0 auto}
+.seam.last{height:auto;padding:10px 0 36px}
+.seam.last .secBtn{position:relative;left:auto;top:auto;transform:scale(.85);margin:0 auto}
+.seam.last .secBtn.vis{transform:none}
 @keyframes cascade{0%,100%{opacity:.25}35%{opacity:1}}
 @keyframes spinDots{to{transform:rotate(360deg)}}
-.seam+.sec{padding-top:56px}
+.seam+.sec{padding-top:48px}
+#nl-badge-frame,iframe[title="Powered by Netlify"]{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
 #mgProg{position:fixed;top:0;right:max(4px,calc(50vw - 236px));width:12px;height:100svh;z-index:44;pointer-events:none;transform-origin:top;transform:scaleY(0);opacity:0;transition:opacity .6s;
  background:radial-gradient(circle,#FFC93C 4px,#E89B00 5px,transparent 5.6px) 0 0/12px 12px,linear-gradient(#5F7F33,#5F7F33) center/1px 100% no-repeat}
 #mgProg.on{opacity:.95}
@@ -690,11 +693,26 @@ document.getElementById('openBtn').addEventListener('click',()=>{
 const prog=document.getElementById('mgProg');
 const arrows='<svg viewBox="0 0 22 34" fill="none" stroke="#FFF8EC" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 3l7 5 7-5"/><path d="M4 11l7 5 7-5"/><path d="M4 19l7 5 7-5"/><path d="M4 27l7 5 7-5"/></svg>';
 const pages=[document.getElementById('top'),...document.querySelectorAll('.site > section')].filter(el=>el.style.display!=='none');
+let glide=null;
+const stopGlide=()=>{if(glide){cancelAnimationFrame(glide);glide=null;}};
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,stopGlide,{passive:true}));
+const glideTo=to=>{stopGlide();to=Math.max(0,Math.min(to,document.documentElement.scrollHeight-innerHeight));const from=scrollY,dist=to-from;
+  if(reduce||Math.abs(dist)<2){scrollTo(0,to);return;}
+  const dur=Math.min(3200,Math.max(1400,Math.abs(dist)*1.9)),t0=performance.now();
+  const ease=t=>t<.5?4*t*t*t:1-((-2*t+2)**3)/2;
+  const step=now=>{const t=Math.min(1,(now-t0)/dur);scrollTo(0,from+dist*ease(t));glide=t<1?requestAnimationFrame(step):null;};
+  glide=requestAnimationFrame(step);};
 const mkBtn=(label,up,go)=>{const b=document.createElement('button');b.type='button';b.className='secBtn'+(up?' up':'');b.setAttribute('aria-label',label);b.innerHTML=arrows;b.addEventListener('click',go);return b;};
-pages.slice(1).forEach(pg=>{const seam=document.createElement('div');seam.className='seam';seam.append(mkBtn('Next page',false,()=>pg.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})));pg.before(seam);});
-{const seam=document.createElement('div');seam.className='seam last';seam.append(mkBtn('Back to the top',true,()=>scrollTo({top:0,behavior:reduce?'auto':'smooth'})));pages[pages.length-1].after(seam);}
+const btns=[];
+pages.slice(1).forEach(pg=>{const seam=document.createElement('div');seam.className='seam';const b=mkBtn('Next page',false,()=>glideTo(pg.getBoundingClientRect().top+scrollY));seam.append(b);btns.push(b);pg.before(seam);});
+{const seam=document.createElement('div');seam.className='seam last';const b=mkBtn('Back to the top',true,()=>glideTo(0));seam.append(b);btns.push(b);pages[pages.length-1].after(seam);}
+// only one button on screen at a time: the lowest one inside the view
+const pickBtn=()=>{let shown=false;[...btns].reverse().forEach(b=>{const r=b.getBoundingClientRect();const inView=r.top>=8&&r.bottom<=innerHeight-8;b.classList.toggle('vis',inView&&!shown);if(inView&&!shown)shown=true;});};
+addEventListener('scroll',pickBtn,{passive:true});addEventListener('resize',pickBtn);setTimeout(pickBtn,600);
 const onScroll=()=>{const max=document.documentElement.scrollHeight-innerHeight;prog.style.transform='scaleY('+(max>0?Math.min(1,scrollY/max):0)+')';};
 addEventListener('scroll',onScroll,{passive:true});
+
+new MutationObserver(()=>{const f=document.getElementById('nl-badge-frame');if(f)f.remove();}).observe(document.body,{childList:true});
 
 // go full screen on the guest's tap (Android/desktop; iPhone Safari has no full-screen API for pages)
 const fsEl=document.documentElement;
