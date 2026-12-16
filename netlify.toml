@@ -12,3 +12,15 @@
   for = "/*.jpg"
   [headers.values]
     Cache-Control = "public, max-age=604800"
+
+# Let link-preview fetchers (WhatsApp Web/Desktop, etc.) read the page and its preview image
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+
+[[headers]]
+  for = "/mehndi-preview.jpg"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=86400"
